@@ -1,0 +1,183 @@
+﻿/* ===== NAVBAR BLOCK ===== */
+.navbar {
+    width: 1920px;
+    height: 96px;
+    background: #FFFFFF;
+    position: relative;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Logo как картинка */
+.navbar__logo {
+    position: absolute;
+    width: 220px;
+    height: 80px;
+    top: 8px;
+    left: 0;
+}
+
+.navbar__logo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Input Search */
+.navbar__search {
+    position: absolute;
+    left: 320px;
+    top: 20px;
+}
+
+.navbar__search-frame {
+    display: flex;
+    align-items: center;
+    width: 510px;
+    height: 56px;
+    padding: 16px;
+    gap: 32px;
+    border-radius: 4px;
+    border: 1px solid #D0D5DD;
+    background: #FFFFFF;
+}
+
+.navbar__search-text {
+    width: 444px;
+    height: 22px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0%;
+    color: #667085;
+}
+
+.navbar__search-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Frame 36 - правая часть */
+.navbar__frame-36 {
+    display: flex;
+    align-items: center;
+    width: 287px;
+    height: 56px;
+    gap: 32px;
+    position: absolute;
+    left: 1573px;
+    top: 20px;
+}
+
+/* Frame 21: Upload Button */
+.navbar__frame-21 {
+    display: flex;
+    align-items: center;
+    width: 87px;
+    height: 24px;
+    gap: 8px;
+}
+
+/* Иконки как картинки */
+.navbar__upload-icon,
+.navbar__bookmark-icon,
+.navbar__settings-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar__icon-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.navbar__upload-text {
+    width: 55px;
+    height: 19px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #000000;
+}
+
+/* Avatar */
+.navbar__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #F3F4F6;
+}
+
+.navbar__avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Скрытые элементы (Group 22) */
+.navbar__hidden-elements {
+    position: absolute;
+    left: 2000px;
+    top: 0;
+}
+
+.navbar__group-22 {
+    position: absolute;
+    width: 64px;
+    height: 24px;
+    left: 1706px;
+    top: 128px;
+    display: flex;
+    gap: 16px;
+}
+
+/* Остальные стили для скрытых иконок остаются */
+.navbar__user-icon {
+    width: 24px;
+    height: 24px;
+    position: relative;
+}
+
+.navbar__user-icon::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 10px;
+    top: 14px;
+    left: 3px;
+    background: #667085;
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+}
+
+.navbar__user-icon::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    top: -0px;
+    left: 6px;
+    background: #667085;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #667085;
+}
+
+.navbar__bag-icon {
+    width: 24px;
+    height: 24px;
+    background: #667085;
+    clip-path: path('M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z M3 6H21 M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10');
+}

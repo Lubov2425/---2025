@@ -1,0 +1,149 @@
+﻿/* ===== PRICING BLOCK ===== */
+.pricing {
+    height: 560px;
+    width: 1920px;
+    background-image: url('../images/Nature_1.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pricing__container {
+    display: flex;
+    gap: 24px;
+    width: 1038px;
+    justify-content: center;
+}
+
+/* Остальные стили pricing остаются без изменений */
+.pricing__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 330px;
+    height: 488px;
+    padding: 40px 80px;
+    gap: 24px;
+    border-radius: 8px;
+    background: #FFFFFF;
+}
+
+.pricing__plan-title {
+    width: 170px;
+    height: 39px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: #3A4F39;
+    margin: 0;
+}
+
+.pricing__features {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 170px;
+}
+
+.pricing__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 170px;
+}
+
+.pricing__feature--included {
+    opacity: 1;
+}
+
+.pricing__feature--excluded {
+    opacity: 0.3;
+}
+
+.pricing__feature-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pricing__feature-text {
+    width: 138px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0%;
+    color: #000000;
+}
+
+.pricing__price-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 170px;
+}
+
+.pricing__price {
+    width: 170px;
+    height: 39px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: #000000;
+}
+
+.pricing__period {
+    width: 170px;
+    height: 15px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: #000000;
+}
+
+.pricing__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 170px;
+    height: 51px;
+    padding: 17px 30px;
+    gap: 10px;
+    border-radius: 4px;
+    border: none;
+    background: #3A4F39;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pricing__button:hover {
+    background: #2D3C2D;
+}

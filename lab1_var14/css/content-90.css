@@ -1,0 +1,70 @@
+﻿/* ===== CONTENT BLOCK ===== */
+.content {
+    height: 560px;
+    padding: 80px;
+}
+
+.content__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.content__header {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: 792px;
+}
+
+.content__number {
+    width: 179px;
+    height: 194px;
+    opacity: 10%;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 160px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content__title {
+    width: 581px;
+    height: 122px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 50px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+.content__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 718px;
+    margin-top: 142px;
+}
+
+.content__paragraph {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0%;
+    color: #000000;
+}
