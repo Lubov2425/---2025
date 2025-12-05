@@ -23,3 +23,10 @@
     background: #FFFFFF;
     position: relative;
 }
+
+/* Контейнер для центрирования блоков */
+.block__container {
+    width: 1920px;
+    margin: 0 auto;
+    position: relative;
+}

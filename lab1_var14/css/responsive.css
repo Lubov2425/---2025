@@ -1,5 +1,87 @@
 ﻿/* ===== АДАПТИВНОСТЬ ===== */
 
+/* Для очень больших экранов - ограничиваем максимальную ширину */
+@media (min-width: 1920px) {
+    .navbar,
+    .content,
+    .pricing,
+    .testimonials,
+    .hero,
+    .cta,
+    .blog,
+    .team,
+    .partners,
+    .footer {
+        max-width: 1920px;
+    }
+}
+
+/* Для экранов меньше 1920px */
+@media (max-width: 1920px) {
+    .navbar,
+    .content,
+    .pricing,
+    .testimonials,
+    .hero,
+    .cta,
+    .blog,
+    .team,
+    .partners,
+    .footer {
+        width: 100%;
+        max-width: 1920px;
+    }
+}
+
+/* Для экранов меньше 1440px */
+@media (max-width: 1440px) {
+    .navbar,
+    .content,
+    .pricing,
+    .testimonials,
+    .hero,
+    .cta,
+    .blog,
+    .team,
+    .partners,
+    .footer {
+        width: 100%;
+    }
+    
+    .content__container {
+        width: 100%;
+        padding: 60px 40px;
+    }
+    
+    .pricing {
+        width: 100%;
+    }
+    
+    .hero {
+        width: 100%;
+    }
+    
+    .cta {
+        width: 100%;
+    }
+    
+    .blog {
+        width: 100%;
+    }
+    
+    .team {
+        width: 100%;
+    }
+    
+    .partners {
+        width: 100%;
+    }
+    
+    .footer {
+        width: 100%;
+    }
+}
+
 /* Большие экраны */
 @media (max-width: 1920px) {
     .navbar__container,

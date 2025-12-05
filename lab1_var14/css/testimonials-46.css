@@ -1,7 +1,10 @@
 ﻿/* ===== TESTIMONIALS BLOCK ===== */
 .testimonials {
     height: 560px;
+    width: 1920px;
     background: #FFFFFF;
+    margin: 0 auto;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
