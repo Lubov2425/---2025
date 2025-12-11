@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Patterns Demo - Фитнес-приложение</title>
+    <style>
+        :root {
+            --facade: #3498db;
+            --adapter: #2ecc71;
+            --singleton: #9b59b6;
+            --prototype: #e74c3c;
+            --builder: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--facade), var(--adapter), var(--singleton), var(--prototype), var(--builder));
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--facade), var(--adapter), var(--singleton), var(--prototype), var(--builder));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--light);
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .patterns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            padding: 40px;
+        }
+        
+        .pattern-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid;
+            position: relative;
+        }
+        
+        .pattern-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .pattern-card.facade { border-color: var(--facade); }
+        .pattern-card.adapter { border-color: var(--adapter); }
+        .pattern-card.singleton { border-color: var(--singleton); }
+        .pattern-card.prototype { border-color: var(--prototype); }
+        .pattern-card.builder { border-color: var(--builder); }
+        
+        .pattern-header {
+            padding: 25px 25px 15px;
+            background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+        }
+        
+        .pattern-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .pattern-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pattern-description {
+            color: var(--dark);
+            opacity: 0.8;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .pattern-content {
+            padding: 0 25px 25px;
+        }
+        
+        .info-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .facade .section-title { border-color: var(--facade); }
+        .adapter .section-title { border-color: var(--adapter); }
+        .singleton .section-title { border-color: var(--singleton); }
+        .prototype .section-title { border-color: var(--prototype); }
+        .builder .section-title { border-color: var(--builder); }
+        
+        .example-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .example-list li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .example-list li::before {
+            content: '🏋️';
+            position: absolute;
+            left: 0;
+        }
+        
+        .advantages-list {
+            list-style: none;
+        }
+        
+        .advantages-list li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .advantages-list li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+        }
+        
+        .code-preview {
+            background: #f8f9fa;
+            border-left: 4px solid;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        
+        .facade .code-preview { border-left-color: var(--facade); }
+        .adapter .code-preview { border-left-color: var(--adapter); }
+        .singleton .code-preview { border-left-color: var(--singleton); }
+        .prototype .code-preview { border-left-color: var(--prototype); }
+        .builder .code-preview { border-left-color: var(--builder); }
+        
+        .demo-button {
+            background: linear-gradient(to right, var(--facade), var(--adapter));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .console-output {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .console-output.active {
+            display: block;
+        }
+        
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #34495e;
+        }
+        
+        .clear-console {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--dark);
+            color: white;
+            margin-top: 40px;
+        }
+        
+        .pattern-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: currentColor;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .patterns-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .pattern-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏋️ Паттерны JavaScript на примере фитнес-приложения</h1>
+            <p class="subtitle">Изучаем 5 ключевых паттернов проектирования через реальные примеры из мира фитнеса и тренировок</p>
+        </header>
+        
+        <div class="patterns-grid">
+            <!-- Фасад -->
+            <div class="pattern-card facade" id="facade-card">
+                <div class="pattern-indicator">#1</div>
+                <div class="pattern-header">
+                    <div class="pattern-emoji" id="facade-emoji">🎭</div>
+                    <h2 class="pattern-title" id="facade-title">Загрузка...</h2>
+                    <p class="pattern-description" id="facade-description"></p>
+                </div>
+                <div class="pattern-content">
+                    <div class="info-section">
+                        <h3 class="section-title">📖 Описание</h3>
+                        <p id="facade-desc-text"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">🏋️ Пример из жизни</h3>
+                        <p id="facade-example"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">✅ Преимущества</h3>
+                        <ul class="advantages-list" id="facade-advantages"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">💻 Пример кода</h3>
+                        <div class="code-preview" id="facade-code"></div>
+                    </div>
+                    <button class="demo-button" onclick="runFacadeDemo()">
+                        <span>▶️ Запустить демо</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Адаптер -->
+            <div class="pattern-card adapter" id="adapter-card">
+                <div class="pattern-indicator">#2</div>
+                <div class="pattern-header">
+                    <div class="pattern-emoji" id="adapter-emoji">🔌</div>
+                    <h2 class="pattern-title" id="adapter-title">Загрузка...</h2>
+                    <p class="pattern-description" id="adapter-description"></p>
+                </div>
+                <div class="pattern-content">
+                    <div class="info-section">
+                        <h3 class="section-title">📖 Описание</h3>
+                        <p id="adapter-desc-text"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">🏋️ Пример из жизни</h3>
+                        <p id="adapter-example">Интеграция старого фитнес-трекера (мили/фунты) с современным приложением для здоровья (км/кг). Адаптер конвертирует единицы измерения и форматы данных.</p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">✅ Преимущества</h3>
+                        <ul class="advantages-list" id="adapter-advantages"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">💻 Пример кода</h3>
+                        <div class="code-preview" id="adapter-code"></div>
+                    </div>
+                    <button class="demo-button" onclick="runAdapterDemo()">
+                        <span>▶️ Запустить демо</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Одиночка -->
+            <div class="pattern-card singleton" id="singleton-card">
+                <div class="pattern-indicator">#3</div>
+                <div class="pattern-header">
+                    <div class="pattern-emoji" id="singleton-emoji">👑</div>
+                    <h2 class="pattern-title" id="singleton-title">Загрузка...</h2>
+                    <p class="pattern-description" id="singleton-description"></p>
+                </div>
+                <div class="pattern-content">
+                    <div class="info-section">
+                        <h3 class="section-title">📖 Описание</h3>
+                        <p id="singleton-desc-text"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">🏋️ Пример из жизни</h3>
+                        <p id="singleton-example"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">✅ Преимущества</h3>
+                        <ul class="advantages-list" id="singleton-advantages"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">💻 Пример кода</h3>
+                        <div class="code-preview" id="singleton-code"></div>
+                    </div>
+                    <button class="demo-button" onclick="runSingletonDemo()">
+                        <span>▶️ Запустить демо</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Прототип -->
+            <div class="pattern-card prototype" id="prototype-card">
+                <div class="pattern-indicator">#4</div>
+                <div class="pattern-header">
+                    <div class="pattern-emoji" id="prototype-emoji">🌀</div>
+                    <h2 class="pattern-title" id="prototype-title">Загрузка...</h2>
+                    <p class="pattern-description" id="prototype-description"></p>
+                </div>
+                <div class="pattern-content">
+                    <div class="info-section">
+                        <h3 class="section-title">📖 Описание</h3>
+                        <p id="prototype-desc-text"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">🏋️ Пример из жизни</h3>
+                        <p id="prototype-example"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">✅ Преимущества</h3>
+                        <ul class="advantages-list" id="prototype-advantages"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">💻 Пример кода</h3>
+                        <div class="code-preview" id="prototype-code"></div>
+                    </div>
+                    <button class="demo-button" onclick="runPrototypeDemo()">
+                        <span>▶️ Запустить демо</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Строитель -->
+            <div class="pattern-card builder" id="builder-card">
+                <div class="pattern-indicator">#5</div>
+                <div class="pattern-header">
+                    <div class="pattern-emoji" id="builder-emoji">🏗️</div>
+                    <h2 class="pattern-title" id="builder-title">Загрузка...</h2>
+                    <p class="pattern-description" id="builder-description"></p>
+                </div>
+                <div class="pattern-content">
+                    <div class="info-section">
+                        <h3 class="section-title">📖 Описание</h3>
+                        <p id="builder-desc-text"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">🏋️ Пример из жизни</h3>
+                        <p id="builder-example"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">✅ Преимущества</h3>
+                        <ul class="advantages-list" id="builder-advantages"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="section-title">💻 Пример кода</h3>
+                        <div class="code-preview" id="builder-code"></div>
+                    </div>
+                    <button class="demo-button" onclick="runBuilderDemo()">
+                        <span>▶️ Запустить демо</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="console-output" id="console-output">
+            <div class="console-header">
+                <span>📟 Консоль вывода</span>
+                <button class="clear-console" onclick="clearConsole()">Очистить</button>
+            </div>
+            <div id="console-content"></div>
+        </div>
+        
+        <footer>
+            <p>Демонстрация паттернов проектирования JavaScript | Фитнес-тематика</p>
+            <p>Откройте консоль разработчика (F12) для просмотра дополнительной информации</p>
+        </footer>
+    </div>
+
+    <!-- Подключаем паттерны -->
+    <script src="Facade.js"></script>
+    <script src="Adapter.js"></script>
+    <script src="Singleton.js"></script>
+    <script src="Prototype.js"></script>
+    <script src="Builder.js"></script>
+    
+    <script>
+        // Главный скрипт для инициализации и управления
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Страница загружена, инициализируем паттерны...');
+            
+            // Инициализируем все паттерны
+            initializeAllPatterns();
+            
+            // Показываем консоль
+            showConsole();
+        });
+        
+        function initializeAllPatterns() {
+            // Инициализируем каждый паттерн и заполняем карточки
+            try {
+                // Фасад
+                if (window.FacadePattern && window.FacadePattern.init) {
+                    const facadeInfo = window.FacadePattern.init();
+                    updatePatternCard('facade', facadeInfo);
+                }
+                
+                // Адаптер
+                if (window.AdapterPattern && window.AdapterPattern.init) {
+                    const adapterInfo = window.AdapterPattern.init();
+                    updatePatternCard('adapter', adapterInfo);
+                }
+                
+                // Одиночка
+                if (window.SingletonPattern && window.SingletonPattern.init) {
+                    const singletonInfo = window.SingletonPattern.init();
+                    updatePatternCard('singleton', singletonInfo);
+                }
+                
+                // Прототип
+                if (window.PrototypePattern && window.PrototypePattern.init) {
+                    const prototypeInfo = window.PrototypePattern.init();
+                    updatePatternCard('prototype', prototypeInfo);
+                }
+                
+                // Строитель
+                if (window.BuilderPattern && window.BuilderPattern.init) {
+                    const builderInfo = window.BuilderPattern.init();
+                    updatePatternCard('builder', builderInfo);
+                }
+                
+                console.log('✅ Все паттерны инициализированы');
+            } catch (error) {
+                console.error('❌ Ошибка при инициализации паттернов:', error);
+            }
+        }
+        
+        function updatePatternCard(patternName, info) {
+            // Обновляем карточку паттерна
+            document.getElementById(`${patternName}-emoji`).textContent = info.emoji || '🏋️';
+            document.getElementById(`${patternName}-title`).textContent = info.title;
+            document.getElementById(`${patternName}-description`).textContent = info.description;
+            document.getElementById(`${patternName}-desc-text`).textContent = info.description;
+            document.getElementById(`${patternName}-example`).textContent = info.realWorldExample;
+            document.getElementById(`${patternName}-code`).textContent = info.codeExample;
+            
+            // Заполняем преимущества
+            const advantagesList = document.getElementById(`${patternName}-advantages`);
+            if (advantagesList && info.advantages) {
+                advantagesList.innerHTML = '';
+                info.advantages.forEach(advantage => {
+                    const li = document.createElement('li');
+                    li.textContent = advantage;
+                    advantagesList.appendChild(li);
+                });
+            }
+        }
+        
+        function showConsole() {
+            const consoleOutput = document.getElementById('console-output');
+            consoleOutput.classList.add('active');
+        }
+        
+        function addToConsole(message, type = 'info') {
+            const consoleContent = document.getElementById('console-content');
+            const messageDiv = document.createElement('div');
+            
+            const timestamp = new Date().toLocaleTimeString();
+            const typeEmoji = {
+                'info': 'ℹ️',
+                'success': '✅',
+                'error': '❌',
+                'warning': '⚠️',
+                'demo': '🚀'
+            }[type] || '📝';
+            
+            messageDiv.innerHTML = `<span style="color: #95a5a6;">[${timestamp}]</span> ${typeEmoji} ${message}`;
+            messageDiv.style.marginBottom = '5px';
+            messageDiv.style.padding = '5px';
+            messageDiv.style.borderBottom = '1px solid #34495e';
+            
+            consoleContent.appendChild(messageDiv);
+            consoleContent.scrollTop = consoleContent.scrollHeight;
+        }
+        
+        function clearConsole() {
+            document.getElementById('console-content').innerHTML = '';
+            addToConsole('Консоль очищена', 'info');
+        }
+        
+        // Функции для демонстрации
+        function runFacadeDemo() {
+            addToConsole('Запуск демонстрации паттерна Фасад...', 'demo');
+            console.group('🎭 Демонстрация Фасада');
+            
+            if (window.FacadePattern && window.FacadePattern.demonstrateFacade) {
+                const result = window.FacadePattern.demonstrateFacade();
+                addToConsole('Фасад: Управление сложными системами фитнес-трекинга через единый интерфейс', 'success');
+                addToConsole('Пример: Кнопка "Начать тренировку" активирует GPS, монитор пульса, счетчик калорий и уведомления', 'info');
+            } else {
+                addToConsole('Функция демонстрации не найдена', 'error');
+            }
+            
+            console.groupEnd();
+        }
+        
+        function runAdapterDemo() {
+            addToConsole('Запуск демонстрации паттерна Адаптер...', 'demo');
+            console.group('🔌 Демонстрация Адаптера');
+            
+            if (window.AdapterPattern && window.AdapterPattern.demonstrateAdapter) {
+                const result = window.AdapterPattern.demonstrateAdapter();
+                addToConsole('Адаптер: Преобразование старых измерений в новые форматы', 'success');
+                addToConsole('Пример: Конвертация миль/фунтов в км/кг для совместимости со старым фитнес-трекером', 'info');
+            } else {
+                addToConsole('Функция демонстрации не найдена', 'error');
+            }
+            
+            console.groupEnd();
+        }
+        
+        function runSingletonDemo() {
+            addToConsole('Запуск демонстрации паттерна Одиночка...', 'demo');
+            console.group('👑 Демонстрация Одиночки');
+            
+            if (window.SingletonPattern && window.SingletonPattern.demonstrateSingleton) {
+                const result = window.SingletonPattern.demonstrateSingleton();
+                addToConsole('Одиночка: Единый менеджер данных фитнес-приложения', 'success');
+                addToConsole('Пример: Централизованная система для хранения профиля, истории тренировок и подключенных устройств', 'info');
+            } else {
+                addToConsole('Функция демонстрации не найдена', 'error');
+            }
+            
+            console.groupEnd();
+        }
+        
+        function runPrototypeDemo() {
+            addToConsole('Запуск демонстрации паттерна Прототип...', 'demo');
+            console.group('🌀 Демонстрация Прототипа');
+            
+            if (window.PrototypePattern && window.PrototypePattern.demonstratePrototype) {
+                const result = window.PrototypePattern.demonstratePrototype();
+                addToConsole('Прототип: Клонирование базовых упражнений и тренировок', 'success');
+                addToConsole('Пример: Создание вариаций упражнений на основе прототипов отжиманий, приседаний и планки', 'info');
+            } else {
+                addToConsole('Функция демонстрации не найдена', 'error');
+            }
+            
+            console.groupEnd();
+        }
+        
+        function runBuilderDemo() {
+            addToConsole('Запуск демонстрации паттерна Строитель...', 'demo');
+            console.group('🏗️ Демонстрация Строителя');
+            
+            if (window.BuilderPattern && window.BuilderPattern.demonstrateBuilder) {
+                const result = window.BuilderPattern.demonstrateBuilder();
+                addToConsole('Строитель: Поэтапная сборка тренировочных программ', 'success');
+                addToConsole('Пример: Конструктор тренировок с выбором типа, длительности, сложности, упражнений и целей', 'info');
+            } else {
+                addToConsole('Функция демонстрации не найдена', 'error');
+            }
+            
+            console.groupEnd();
+        }
+        
+        // Перехватываем console.log для отображения в интерфейсе
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            
+            // Форматируем сообщение для вывода в интерфейсе
+            const message = args.map(arg => {
+                if (typeof arg === 'object') {
+                    try {
+                        return JSON.stringify(arg, null, 2);
+                    } catch {
+                        return String(arg);
+                    }
+                }
+                return String(arg);
+            }).join(' ');
+            
+            addToConsole(message, 'info');
+        };
+        
+        // Перехватываем console.error
+        const originalError = console.error;
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole(args.join(' '), 'error');
+        };
+        
+        // Перехватываем console.warn
+        const originalWarn = console.warn;
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addToConsole(args.join(' '), 'warning');
+        };
+    </script>
+</body>
+</html>
